@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chirp — Twitter Clone MVP
+
+A polished Twitter clone built with [gstack](https://github.com/garrytan/gstack), Garry Tan's Claude Code skill toolkit.
+
+## Built with gstack
+
+This project was created end-to-end using gstack's development workflow:
+
+1. **`/office-hours`** — Brainstormed the product, challenged premises, generated a design doc
+2. **`/plan-eng-review`** — Reviewed architecture, identified 6 issues, ran Codex as an outside voice
+3. **Implementation** — Built in parallel using the approved plan
+
+The entire design, review, and implementation process was driven by gstack skills.
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + TypeScript
+- **Prisma 7** + SQLite (zero-config local database)
+- **Auth.js v5** (Credentials provider, JWT sessions)
+- **Shadcn UI** + Tailwind CSS
+- **Framer Motion** for animations
+- **Zod** for shared validation
+
+## Features
+
+- User signup and login with real authentication
+- Home timeline with tweets from followed users
+- Compose tweets (280 char limit with live counter)
+- User profiles with follower/following stats
+- Follow/unfollow with optimistic UI
+- Three-column Twitter-like layout
+- Cursor-based pagination
+- Skeleton loading states
+- Seed data (8 users, 40 tweets) for instant demo
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Generate Prisma client and create database
+npx prisma generate
+npx prisma db push
+
+# Seed the database
+npm run seed
+
+# Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Test account:** `test@test.com` / `password123`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/              # Pages (login, signup, home, profile)
+├── actions/          # Server Actions (auth, tweet, follow)
+├── components/       # UI components (Navbar, Timeline, TweetCard, etc.)
+├── lib/              # Prisma client, Auth.js config, Zod validations
+└── middleware.ts      # Route protection
+```
